@@ -109,7 +109,11 @@
     "annotations": 4784,
     "categories": 60,
     "missing_license_images": 715,
-    "unresolved_license_images": 1500,
+    "license_field_counts": {
+      "CC": 319,
+      "None": 715,
+      "ODBL (c) OpenLitterMap & Contributors": 466
+    },
     "invalid_references": 0,
     "invalid_bboxes": 7,
     "duplicate_annotation_ids": 2,

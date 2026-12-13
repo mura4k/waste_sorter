@@ -264,9 +264,8 @@ def audit_taco(document: dict, mapping: dict) -> tuple[pd.DataFrame, pd.DataFram
         "annotations": len(rows),
         "categories": len(categories),
         "missing_license_images": int((~scenes.license_present).sum()),
-        "unresolved_license_images": sum(
-            image.get("license") not in {lic["id"] for lic in document.get("licenses", [])}
-            for image in images.values()
+        "license_field_counts": dict(
+            sorted(Counter(str(image.get("license")) for image in images.values()).items())
         ),
         "invalid_references": int((~annotations.valid_reference).sum()),
         "invalid_bboxes": int((~annotations.valid_bbox).sum()),
@@ -356,7 +355,10 @@ def plot_results(frame, pairs, taco_categories, taco_annotations, scenes, output
 
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
     group_sizes = frame.groupby("candidate_group").size()
-    axes[0].hist(group_sizes, bins=np.arange(1, group_sizes.max() + 2), color=colors[0])
+    groups_by_size = group_sizes.value_counts().sort_index()
+    bars = axes[0].bar(groups_by_size.index.astype(str), groups_by_size, color=colors[0], log=True)
+    axes[0].bar_label(bars, padding=3)
+    axes[0].set_ylim(0.65, groups_by_size.max() * 1.8)
     axes[0].set_xlabel("Images per conservative candidate group")
     axes[0].set_ylabel("Groups")
     axes[1].hist([pair["distance"] for pair in pairs], bins=np.arange(-0.5, 5.5), color=colors[2])

@@ -1,0 +1,192 @@
+{
+  "classes": [
+    "glass",
+    "metal",
+    "paper",
+    "plastic"
+  ],
+  "images": 338,
+  "groups": 332,
+  "models": {
+    "B1": {
+      "macro_f1": 0.8372381851049056,
+      "accuracy": 0.8550295857988166,
+      "per_class": {
+        "glass": {
+          "precision": 0.8243243243243243,
+          "recall": 0.8591549295774648,
+          "f1": 0.8413793103448276,
+          "support": 71
+        },
+        "metal": {
+          "precision": 0.7142857142857143,
+          "recall": 0.819672131147541,
+          "f1": 0.7633587786259542,
+          "support": 61
+        },
+        "paper": {
+          "precision": 0.9541984732824428,
+          "recall": 0.8928571428571429,
+          "f1": 0.922509225092251,
+          "support": 140
+        },
+        "plastic": {
+          "precision": 0.8412698412698413,
+          "recall": 0.803030303030303,
+          "f1": 0.8217054263565892,
+          "support": 66
+        }
+      },
+      "confusion_matrix": [
+        [
+          61,
+          6,
+          1,
+          3
+        ],
+        [
+          7,
+          50,
+          2,
+          2
+        ],
+        [
+          2,
+          8,
+          125,
+          5
+        ],
+        [
+          4,
+          6,
+          3,
+          53
+        ]
+      ]
+    },
+    "M1": {
+      "macro_f1": 0.9038681158922287,
+      "accuracy": 0.9171597633136095,
+      "per_class": {
+        "glass": {
+          "precision": 0.8783783783783784,
+          "recall": 0.9154929577464789,
+          "f1": 0.896551724137931,
+          "support": 71
+        },
+        "metal": {
+          "precision": 0.9433962264150944,
+          "recall": 0.819672131147541,
+          "f1": 0.8771929824561403,
+          "support": 61
+        },
+        "paper": {
+          "precision": 0.951048951048951,
+          "recall": 0.9714285714285714,
+          "f1": 0.9611307420494699,
+          "support": 140
+        },
+        "plastic": {
+          "precision": 0.8676470588235294,
+          "recall": 0.8939393939393939,
+          "f1": 0.8805970149253731,
+          "support": 66
+        }
+      },
+      "confusion_matrix": [
+        [
+          65,
+          1,
+          0,
+          5
+        ],
+        [
+          4,
+          50,
+          4,
+          3
+        ],
+        [
+          3,
+          0,
+          136,
+          1
+        ],
+        [
+          2,
+          2,
+          3,
+          59
+        ]
+      ]
+    }
+  },
+  "paired_group_bootstrap": {
+    "reference": "B1",
+    "candidate": "M1",
+    "delta_macro_f1": 0.06662993078732315,
+    "ci95": [
+      0.018648317029263766,
+      0.1147776174850201
+    ],
+    "resamples": 2000
+  },
+  "configuration": {
+    "architecture": "mobilenet_v3_small",
+    "weights": "IMAGENET1K_V1",
+    "image_size": 160,
+    "classes": [
+      "glass",
+      "metal",
+      "paper",
+      "plastic"
+    ],
+    "archive_sha256": "0bf472790f8b20e5c950d5b5012a9d38af0d3392efd65f8ce171334fc16b07c2",
+    "manifest_sha256": "d6958fdb6da1e33ab6eeadfa15bb5de2e7746b8286c64c2da32c7a7f9e5e95e2",
+    "seed": 42,
+    "epochs": 5,
+    "batch_size": 32,
+    "threads": 4
+  },
+  "train_images": 1568,
+  "train_groups": 1549,
+  "device": "cpu",
+  "test_evaluated": false,
+  "environment": {
+    "python": "3.12.15",
+    "machine": "arm64",
+    "torch": "2.8.0",
+    "torchvision": "0.23.0",
+    "scikit_learn": "1.10.0",
+    "numpy": "2.5.5"
+  },
+  "best_epoch": 5,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss_mean_batch": 0.7201196672965069,
+      "val_f1": 0.7205612100650268
+    },
+    {
+      "epoch": 2,
+      "train_loss_mean_batch": 0.27014173095931815,
+      "val_f1": 0.8641067651521813
+    },
+    {
+      "epoch": 3,
+      "train_loss_mean_batch": 0.13404914398430562,
+      "val_f1": 0.8513850676295339
+    },
+    {
+      "epoch": 4,
+      "train_loss_mean_batch": 0.08084332268228944,
+      "val_f1": 0.8953912458839424
+    },
+    {
+      "epoch": 5,
+      "train_loss_mean_batch": 0.08442439837381244,
+      "val_f1": 0.9038681158922287
+    }
+  ],
+  "elapsed_seconds": 319.5
+}

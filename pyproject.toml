@@ -15,6 +15,11 @@ eda = [
     "matplotlib>=3.9,<4",
     "scikit-learn>=1.5,<2",
 ]
+train = [
+    "waste-sorter[eda]",
+    "torch==2.8.0",
+    "torchvision==0.23.0",
+]
 
 [build-system]
 requires = ["setuptools>=68"]

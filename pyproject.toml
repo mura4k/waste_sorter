@@ -20,6 +20,13 @@ train = [
     "torch==2.8.0",
     "torchvision==0.23.0",
 ]
+serve = [
+    "Pillow>=10.4,<13",
+    "torch==2.8.0",
+    "torchvision==0.23.0",
+    "fastapi==0.116.1",
+    "uvicorn==0.35.0",
+]
 
 [build-system]
 requires = ["setuptools>=68"]

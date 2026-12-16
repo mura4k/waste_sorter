@@ -15,7 +15,7 @@ import pandas as pd
 import sklearn
 import torch
 import torchvision
-from PIL import Image, ImageOps
+from PIL import Image
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score
 from sklearn.pipeline import make_pipeline
@@ -23,13 +23,12 @@ from sklearn.preprocessing import StandardScaler
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 from torchvision import transforms
-from torchvision.models import MobileNet_V3_Small_Weights, mobilenet_v3_small
+from torchvision.models import mobilenet_v3_small
 
 from waste_sorter.eda import file_sha256
+from waste_sorter.inference import IMAGE_SIZE, WEIGHTS, normalize_image, resize_image
 from waste_sorter.model_evaluation import evaluate
 
-WEIGHTS = MobileNet_V3_Small_Weights.IMAGENET1K_V1
-IMAGE_SIZE = 160
 SEED = 42
 
 
@@ -53,27 +52,20 @@ def load_manifest(manifest: Path) -> tuple[pd.DataFrame, pd.DataFrame, list[str]
 
 def image_dataset(archive: ZipFile, rows: pd.DataFrame, classes: list[str]) -> TensorDataset:
     # Keep resized pixels in uint8 so the full split fits comfortably in RAM.
-    resize = transforms.Compose(
-        [transforms.Resize((IMAGE_SIZE, IMAGE_SIZE)), transforms.PILToTensor()]
-    )
     images = []
     for member in rows.archive_member:
         with archive.open(member) as source, Image.open(source) as image:
-            images.append(resize(ImageOps.exif_transpose(image).convert("RGB")))
+            images.append(resize_image(image))
     indices = {label: i for i, label in enumerate(classes)}
     targets = torch.tensor(rows.target_label.map(indices).to_numpy(), dtype=torch.long)
     return TensorDataset(torch.stack(images), targets)
 
 
-def preprocessing() -> tuple[transforms.Compose, transforms.Compose]:
-    preset = WEIGHTS.transforms()
-    normalize = transforms.Compose(
-        [transforms.ConvertImageDtype(torch.float32), transforms.Normalize(preset.mean, preset.std)]
-    )
+def preprocessing() -> tuple[Callable[[torch.Tensor], torch.Tensor], transforms.Compose]:
     train = transforms.Compose(
         [transforms.RandomHorizontalFlip(), transforms.ColorJitter(brightness=0.12, contrast=0.12)]
     )
-    return normalize, train
+    return normalize_image, train
 
 
 @torch.inference_mode()

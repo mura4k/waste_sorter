@@ -1,0 +1,93 @@
+{
+  "started_at_utc": "2026-12-16T21:54:15.989606+00:00",
+  "readiness": {
+    "status": "ready",
+    "model_version": "sha256:4fc86d259be996dfdaafc23b446f36a15624e1eda04b4c732a62cc930813b236"
+  },
+  "environment": {
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.15",
+    "fastapi": "0.116.1",
+    "uvicorn": "0.35.0",
+    "torch": "2.8.0",
+    "role": "client"
+  },
+  "profile": {
+    "scheduled_rps": 1.0,
+    "duration_s": 600.0,
+    "elapsed_s": 600.005,
+    "client_workers": 8,
+    "timeout_s": 5,
+    "warmup": 10,
+    "payloads": [
+      {
+        "image_id": "trashnet/glass/glass103.jpg",
+        "bytes": 11362,
+        "sha256": "f9b1af5c321676c420a9ca268dee9064bf871530ae9f16a96ed99212ceaad78e"
+      },
+      {
+        "image_id": "trashnet/metal/metal101.jpg",
+        "bytes": 16220,
+        "sha256": "d987ae5147a0e9274c7599521f0797990c94820e28f27e6f8cba1cde590fd147"
+      },
+      {
+        "image_id": "trashnet/cardboard/cardboard101.jpg",
+        "bytes": 14289,
+        "sha256": "2f3dafed35830c61c3464c876f7cfb82ad3b635078f6306bca02a03f8e90d00f"
+      },
+      {
+        "image_id": "trashnet/plastic/plastic104.jpg",
+        "bytes": 12602,
+        "sha256": "ee2efd0c3de2816f3009e3220d6ceb0bf1ba3f9b02563814f85fc4fa9fd09972"
+      }
+    ]
+  },
+  "requests": 600,
+  "successful_rps": 1.0,
+  "http_status_counts": {
+    "200": 600
+  },
+  "response_status_counts": {
+    "classified": 600
+  },
+  "error_rate": 0.0,
+  "loopback_ms_success": {
+    "p50": 43.195,
+    "p95": 45.661,
+    "p99": 47.184,
+    "max": 52.863
+  },
+  "dispatch_delay_ms_all": {
+    "p50": 5.359,
+    "p95": 10.356,
+    "p99": 10.404,
+    "max": 13.986
+  },
+  "server_processing_ms_success": {
+    "p50": 40.855,
+    "p95": 42.341,
+    "p99": 43.27,
+    "max": 50.844
+  },
+  "model_inference_ms_success": {
+    "p50": 36.774,
+    "p95": 37.837,
+    "p99": 38.458,
+    "max": 46.403
+  },
+  "sampled_rss_mib": {
+    "samples": 120,
+    "max": 292.03
+  },
+  "server_environment": {
+    "same_host_and_python_environment_as_client": true,
+    "cpu": "Apple M5",
+    "logical_cpus": 10,
+    "ram_gib": 16,
+    "uvicorn_workers": 1,
+    "torch_intraop_threads": 2,
+    "containerized": false,
+    "checkpoint_bytes": 6198133
+  },
+  "http_503_responses": 0
+}

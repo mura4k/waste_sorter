@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!pyproject.toml
+!README.md
+!src/
+!src/waste_sorter/
+!src/waste_sorter/*.py

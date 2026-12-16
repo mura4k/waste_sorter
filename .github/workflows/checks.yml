@@ -21,3 +21,16 @@ jobs:
       - run: python -m pip install -c requirements/hw2.txt -e ".[dev,eda]"
       - run: pre-commit run --all-files
       - run: python -m pytest -q
+
+  inference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu \
+            torch==2.8.0 torchvision==0.23.0
+          python -m pip install -e ".[serve]" pytest httpx==0.28.1
+      - run: python -m pytest -q tests/test_inference_api.py
